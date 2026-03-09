@@ -1,0 +1,20 @@
+3 wires 
+black-gnd
+red-5v
+yellow-9
+
+
+
+servo.ino
+#include<servo.h>
+servo s1;
+void setup()
+{
+    s1.attach(9);
+}
+void loop()
+{
+    s1.write(90);
+    delay(1500);
+    s1.write(45);
+}

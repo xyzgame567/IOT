@@ -1,0 +1,39 @@
+sudo raspi-config->interface->camera->enable
+sudo reboot
+
+
+for taking images and video from Command
+
+raspistill -o image1.jpg
+raspistill -o video.h264 -t 10000
+
+
+
+for taking images and video from python code
+
+camera.py
+from picamera2 import Picamera2
+import time
+
+picam2 = Picamera2()
+picam2.start()
+
+time.sleep(2)        # Camera warm-up
+picam2.capture_file("photo.jpg")
+
+print("Image Captured")
+
+
+
+
+video.py
+from picamera2 import Picamera2
+import time
+
+picam2 = Picamera2()
+picam2.start_recording("video.h264")
+
+time.sleep(10)
+
+picam2.stop_recording()
+print("Video Recorded")

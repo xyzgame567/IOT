@@ -1,0 +1,56 @@
+sdk-24,sck-23,mosi-19,moso-21,gnd-6,rst-22,3.3v-1
+
+
+open terminal- 
+sudo raspi-config -> interface->spi->enable
+sudo reboot
+
+
+lsmod | grep spi
+
+
+sudo apt-get update
+sudo apt-get upgrade
+
+
+sudo apt-get install python3-dev python3-pip
+
+sudo pip3 install spidev
+
+sudo pip3 install mfrc522
+
+
+
+
+rfid.py
+import RPi.GPIO as GPIO
+from mfrc522 import SimpleMFRC522
+
+reader = SimpleMFRC522()
+
+try:
+    text = input("Enter new data to write on tag: ")
+    print("Now place your tag to write...")
+    reader.write(text)
+    print("Written successfully")
+
+finally:
+    GPIO.cleanup()
+
+
+
+rfid_read.py
+import RPi.GPIO as GPIO
+from mfrc522 import SimpleMFRC522
+
+reader = SimpleMFRC522()
+
+try:
+    print("Place your RFID tag near the reader")
+    id, text = reader.read()
+    print("Tag ID:", id)
+    print("Stored Data:", text)
+
+finally:
+    GPIO.cleanup()
+
